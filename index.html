@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Salim Al Mushaifri – Curriculum Vitae (CV)</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap">
+	<link rel="stylesheet" href="styles.css">
+	<script src="scripts.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1 id="nm"></h1>
+    <div class="role" id="rl"></div>
+    <p id="sm"></p>
+    <div class="row">
+		<a class="btn p" href="mailto:salim_wiseman@hotmail.com">Say hello</a>
+	</div>
+  </div>
+  <div>
+    <div id="stage" aria-label="Photo galaxy. Drag to rotate, select a photo to enlarge."><div id="cap"></div></div>
+    <div class="modes" role="group" aria-label="Galaxy shape"><button class="btn" data-m="0" aria-pressed="true">Sphere</button><button class="btn" data-m="1" aria-pressed="false">Ring</button><button class="btn" data-m="2" aria-pressed="false">Helix</button></div>
+    <p class="hint">Drag to rotate. Pick a shape. Tap a photo.</p>
+  </div>
+</section>
+<div class="acc" id="acc"></div>
+</main>
+<footer><div class="wrap">Built with care in Muscat/Oman. © Salim Al Mushaifri</div></footer>
+<div class="dock"><button class="btn" id="th">Light / dark</button></div>
+<dialog id="dlg"><img alt=""><div class="lb"><button class="btn" id="pv" aria-label="Previous photo">Prev</button><b id="dc"></b><button class="btn" id="nx" aria-label="Next photo">Next</button><button class="btn" id="cl">Close</button></div></dialog>
+<input type="file" id="fa" accept="image/*" multiple hidden>
+</body>
+</html>
