@@ -1,6 +1,6 @@
 // ===== Edit your details here =====
 const CV={name:["Salim","Al-Mushaifri"],role:"Entrepreneur, Fraud Fighter, and System Developer",
-sum:"I had over 20 years of experience in Operational Risk Management, Combating Financial Crimes, Fraud Investigationds, Complaince, Banking, Financial and IT Internal Auditing. I had over 22 years of experience in IT Project Management, System Design & Development",
+sum:"Two decades spent catching what others miss. I've built my career at the intersection of risk, compliance, and technology: fighting financial crime, investigating fraud, and auditing banking and IT systems, while leading 22+ years of IT projects from design to delivery.",
 secs:[
 ["EXPERIENCE", `
 	<div class="c"><h3>Head of Anti-Fraud Unit,  Bank Dhofar</h3><small>2016 until now</small>
