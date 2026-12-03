@@ -3,7 +3,7 @@ const CV={name:["Salim","Al-Mushaifri"],role:"Entrepreneur, Fraud Fighter, and S
 sum:"Two decades spent catching what others miss. I've built my career at the intersection of risk, compliance, and technology: fighting financial crime, investigating fraud, and auditing banking and IT systems, while leading 22+ years of IT projects from design to delivery.",
 secs:[
 ["EXPERIENCE", `
-	<div class="c"><h3>Head of Anti-Fraud Unit,  Bank Dhofar</h3><small>2016 until now</small>
+	<div class="c"><h3>Head of Anti-Fraud Unit,  Bank Dhofar</h3><small>2016 - 2026</small>
 		<ul>
 			<li>Headed Anti-Fraud Department of Bank Dhofar. Bank Dhofar’s Anti-fraud Unit thrives to stand out as the beacon of excellence in Oman</li>
 			<li>Our unit has earned its reputation as one of the best anti-fraud unit in the Sultanate through unwavering dedication, innovative strategies, and a relentless pursuit of justice</li>
