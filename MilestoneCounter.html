@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Private Event Counter</title>
+<meta name="claude:search" content="A countdown page showing the days, hours, minutes and seconds from the current date to a fixed target date. It looks like a pair of tear-off calendar leaves above a live clock.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe8f2;--ink:#14233b;--leaf:#fff;--band:#c8102e;--soft:#506079;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2c;--ink:#eef3fa;--leaf:#1c2a44;--band:#e0445c;--soft:#a9b8d0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a2c;--ink:#eef3fa;--leaf:#1c2a44;--band:#e0445c;--soft:#a9b8d0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;text-align:center}
+main{max-width:30rem;margin:auto;padding:2rem 1rem}
+h1{font-size:1.6rem;margin:0 0 1.5rem}
+.big{background:var(--leaf);border-top:2.5rem solid var(--band);border-radius:.5rem;padding:1rem;box-shadow:0 6px 0 var(--soft)}
+#days{display:block;font-size:clamp(5rem,32vw,10rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#clock{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;margin:1.75rem 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0}
+dt{color:var(--soft)}dd{margin:.25rem 0 0;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<div class="big"><span id="days">0</span><span id="label">days to go</span></div>
+<div id="clock"></div>
+<dl>
+<div><dt>Today</dt><dd id="today"></dd></div>
+<div><dt>Target date</dt><dd id="target"></dd></div>
+</dl>
+</main>
+<script>
+// Change these two lines. Format: YYYY-MM-DD
+const EVENT_NAME = "Completion of Next Milestone";
+const TARGET_DATE = "2027-01-04";
+
+const [y, m, d] = TARGET_DATE.split("-").map(Number);
+const target = new Date(y, m - 1, d); // midnight, viewer's local time
+const fmt = x => x.toLocaleDateString(undefined, {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+
+document.title = "Countdown to " + EVENT_NAME;
+$("title").textContent = "Countdown to " + EVENT_NAME;
+$("target").textContent = fmt(target);
+
+function tick() {
+  const now = new Date();
+  // Calendar days, unaffected by daylight saving changes
+  const days = Math.round((Date.UTC(y, m - 1, d) -
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  $("today").textContent = fmt(now);
+  $("days").textContent = Math.abs(days);
+  const unit = Math.abs(days) === 1 ? "day" : "days";
+  $("label").textContent = days > 0 ? unit + " to go" : days < 0 ? unit + " ago" : "days left. It’s today!";
+
+  const s = Math.max(0, Math.floor((target - now) / 1000));
+  $("clock").textContent = s
+    ? `${Math.floor(s / 86400)}d ${pad(Math.floor(s / 3600) % 24)}h ${pad(Math.floor(s / 60) % 60)}m ${pad(s % 60)}s`
+    : "The date has arrived";
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
